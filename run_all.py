@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 CODE = Path(__file__).resolve().parent / "code"
-steps = ["decomp_past.py", "decomp_future.py", "run_model.py", "figures.py", "make_tables.py"]
+steps = ["build_1963_1999_inputs.py", "decomp_past.py", "decomp_future.py", "run_model.py", "figures.py", "make_tables.py"]
 if "--no-model" in sys.argv:
     steps.remove("run_model.py")
 

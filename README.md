@@ -10,6 +10,7 @@ This package has the data, the code, and the outputs needed to reproduce every t
 ├── run_all.py                    runs every step below, in order
 ├── requirements.txt              Python packages
 ├── code/
+│   ├── build_1963_1999_inputs.py  rebuilds the 1963–2000 inputs from raw data and checks them
 │   ├── common.py                 paths, constants, data loaders, cohort-shift formula (eq. 2)
 │   ├── decomp_past.py            Table 1, Figure 2: growth accounting 1963–2023
 │   ├── decomp_future.py          Table 2: demographic projection 2023–2070
@@ -18,6 +19,7 @@ This package has the data, the code, and the outputs needed to reproduce every t
 │   ├── figures.py                Figures 1–3
 │   └── make_tables.py            writes the tables in LaTeX format (output/tables/tex/)
 ├── data/raw/                     raw inputs (see Data availability)
+├── data/derived/                 built by the code (not tracked)
 ├── output/tables/                CSV results + tex/ (LaTeX tables)
 └── output/figures/               PNG figures
 ```
@@ -73,7 +75,16 @@ All data are public. Everything was downloaded on 8 November 2026 (workbook) and
 | `data/raw/wpp2024_korea_broad_age_owid.csv` | Korea population: total, 25–64, under 25, under 15, under 5 (1 July). Rows for 1963–2001 (selected years) and 2050–2071. | UN WPP 2024 medium variant, via Our World in Data grapher `population-by-age-group-with-projections` |
 | `data/raw/longrun_decomp_1963_2000_per_adult.csv` | Period averages 1963–2000 of the hours, capital and productivity terms, chain-linked to the 2000–2023 series at 2000 (Option B in the team note "Long-run GDP decomposition: two options", 11 Dec 2026) | Built from PWT 11.0 (`rgdpna`, `rnna`, `avh`), ILOSTAT/Statistics Korea EAPS employment by age (1963+), and UN WPP 2024 |
 
-**Note on the 1963–2000 inputs.** The working-age-share term for 1963–2000 is recomputed here from WPP 2024, for both denominators. It matches the team build to two decimals. The hours, capital and productivity terms before 2000 come in as period averages from the team build, because the raw PWT and ILOSTAT files for 1963–1999 are not in this package. To make the package fully self-contained, add those raw files to `data/raw/` (from `output/decomp_korea_longrun` in the team folder) together with the script that builds them. The 2000–2023 terms are recomputed from the workbook and match the final presentation exactly (−14.73, −15.98, +11.40, +66.97; Y/N +47.66).
+| `data/raw/wpp2024_kor_pop_age5_jan1_1963_2001.csv` | Korea population by 5-year age group, 1 January, 1963–2001 (thousands). Extract of the original file: Korea rows only, values unchanged. | UN WPP 2024 medium variant, "Population on 1 January by 5-year age group" (accessed 11 December 2026) |
+| `data/raw/ilostat_kor_emp_age5_1963_2000.csv` | Korea employment by 5-year age group, both sexes, 1963–2000 (thousands). Extract, values unchanged. | ILOSTAT `EMP_TEMP_SEX_AGE_NB_A`, source BA:222 (Statistics Korea EAPS) (accessed 11 December 2026) |
+| `data/raw/pwt110_kor_1963_2000.csv` | Korea `rgdpna`, `rnna`, `avh`, `emp`, `pop`, 1963–2000. Extract, values unchanged. | Penn World Table 11.0 (accessed 4 November 2026) |
+
+**Note on the 1963–2000 inputs.** `code/build_1963_1999_inputs.py` (step 1 of `run_all.py`) rebuilds the 1963–2000 decomposition from the three raw extracts above and writes `data/derived/korea_inputs_1963_2000.csv`. It then recomputes the period averages and stops with an error if they differ from `data/raw/longrun_decomp_1963_2000_per_adult.csv`, the file `decomp_past.py` reads. They currently match to two decimals. Definitions: N = population 25+, N^W = population 25–64, H = employment 25–64 × PWT `avh`. Two data treatments:
+
+1. WPP population on 1 January of year t+1 is used as the end-of-year-t population.
+2. ILOSTAT has no separate 60–64 employment figure before 1989. For 1963–1988, employment 60+ (total 15+ minus ages 15–59) is split between 60–64 and 65+ with the 1989 ratio (618 : 582 thousand). These years are flagged in `E_60_64_imputed`.
+
+Employment by age starts in 1963, so the decomposition starts in 1963. Option B equals Option A shifted by a constant before 2000, so the pre-2000 period averages are the same under both. The 2000–2023 terms are recomputed from the workbook and match the final presentation exactly (−14.73, −15.98, +11.40, +66.97; Y/N +47.66).
 
 ## References
 
