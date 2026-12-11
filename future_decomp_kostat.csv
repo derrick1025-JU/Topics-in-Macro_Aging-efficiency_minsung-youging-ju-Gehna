@@ -1,0 +1,7 @@
+source,profile,case,year,share_pc,share_pa,hours,eff,YN_pc
+"KOSTAT 2022-based, medium",today,composition,2050,-27.06,-36.19,-0.29,1.13,-26.22
+"KOSTAT 2022-based, medium",today,composition,2070,-41.8,-52.16,-1.14,-1.07,-44.0
+"KOSTAT 2022-based, medium",s5,composition,2050,-27.06,-36.19,-0.29,1.63,-25.72
+"KOSTAT 2022-based, medium",s5,composition,2070,-41.8,-52.16,-1.14,-0.21,-43.14
+"KOSTAT 2022-based, medium",s10,composition,2050,-27.06,-36.19,-0.29,2.11,-25.24
+"KOSTAT 2022-based, medium",s10,composition,2070,-41.8,-52.16,-1.14,0.59,-42.34
